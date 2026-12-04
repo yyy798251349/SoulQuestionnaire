@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
@@ -14,6 +14,7 @@
   --ink-3:#8b8377;
   --cinnabar:#a5342c;
   --accent:#8a6a34;
+  --gold:#b79050;
   --line:rgba(34,38,43,.13);
   --shadow:0 10px 30px rgba(56,44,28,.10);
   --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
@@ -112,10 +113,7 @@ h1 em{font-style:normal;color:var(--cinnabar)}
 .rc-name{font-family:var(--serif);font-weight:900;font-size:clamp(34px,8.6vw,52px);line-height:1.05;letter-spacing:.08em;margin:0;color:var(--ink)}
 .rc-type{display:inline-block;margin-top:12px;font-size:12px;letter-spacing:.22em;color:var(--accent);border:1px dashed rgba(34,38,43,.24);border-radius:99px;padding:5px 14px;text-indent:.22em}
 .seal{flex:0 0 auto;width:56px;height:56px;background:var(--accent);color:#fdf6ea;display:grid;place-items:center;font-family:var(--serif);font-size:25px;font-weight:700;border-radius:3px;transform:rotate(-6deg) translateY(2px);box-shadow:2px 3px 0 rgba(34,38,43,.12),inset 0 0 0 3px rgba(253,246,234,.34);margin-top:2px}
-.rc-bg{position:relative;z-index:1;display:flex;gap:9px;align-items:flex-start;margin:14px 0 0;font-size:12px;line-height:1.85;color:var(--ink-3);letter-spacing:.03em}
-.rc-bg i{flex:0 0 auto;width:5px;height:5px;margin-top:.62em;background:var(--gold);transform:rotate(45deg);opacity:.85}
-.rc-bg span{flex:1}
-.rc-slogan{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(15px,3.9vw,18px);letter-spacing:.08em;color:var(--ink);margin:18px 0 4px;padding:12px 0 0;border-top:1px solid rgba(34,38,43,.12)}
+.rc-slogan{position:relative;z-index:1;font-family:var(--serif);font-size:clamp(17px,4.6vw,21px);letter-spacing:.1em;color:var(--ink);margin:16px 0 0;padding:14px 0 0;border-top:1px solid rgba(34,38,43,.12)}
 .rc-block{position:relative;z-index:1;padding:16px 0 0}
 .rc-block h3{font-family:var(--serif);font-size:12px;font-weight:600;letter-spacing:.28em;color:var(--gold);margin:0 0 8px}
 .rc-block h3::before{content:"";display:inline-block;width:5px;height:5px;background:var(--gold);transform:rotate(45deg);margin-right:9px;vertical-align:middle;opacity:.8}
@@ -123,6 +121,22 @@ h1 em{font-style:normal;color:var(--cinnabar)}
 .eggs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 .eggs li{font-size:14px;line-height:1.7;color:var(--ink-2);padding-left:18px;position:relative}
 .eggs li::before{content:"";position:absolute;left:2px;top:.62em;width:5px;height:5px;border-radius:50%;background:var(--accent);opacity:.72}
+
+/* 结果分析模块 */
+.mirror{display:flex;flex-direction:column;gap:11px}
+.mirror .row{display:flex;gap:10px;align-items:flex-start}
+.mirror .lab{flex:0 0 auto;font-size:11px;letter-spacing:.12em;color:var(--accent);border:1px solid rgba(34,38,43,.18);border-radius:2px;padding:3px 8px 4px;margin-top:3px;white-space:nowrap}
+.mirror .row.inner .lab{color:var(--cinnabar);border-color:rgba(165,52,44,.3)}
+.mirror p{margin:0;font-size:14.5px;line-height:1.85;color:var(--ink-2);text-align:justify}
+.gain-loss{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gain-loss .col{background:rgba(255,253,248,.66);border:1px solid var(--line);border-radius:4px;padding:13px 14px}
+.gain-loss h4{margin:0 0 9px;font-family:var(--serif);font-size:11.5px;font-weight:600;letter-spacing:.18em;color:var(--accent)}
+.gain-loss .col.cost h4{color:var(--cinnabar)}
+.gain-loss ul{list-style:none;margin:0;padding:0}
+.gain-loss li{position:relative;padding-left:13px;font-size:13.5px;line-height:1.72;color:var(--ink-2)}
+.gain-loss li+li{margin-top:6px}
+.gain-loss li::before{content:"";position:absolute;left:0;top:.6em;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.45}
+.score-note{margin:15px 0 0;padding-top:12px;border-top:1px dashed rgba(34,38,43,.14);font-size:11.5px;line-height:1.95;color:var(--ink-3);letter-spacing:.01em;text-align:justify}
 
 .score{position:relative;z-index:1;margin-top:16px;background:rgba(255,253,248,.72);border:1px solid var(--line);border-radius:5px;padding:20px clamp(16px,4vw,24px)}
 .score h3{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.26em;margin:0 0 14px;color:var(--ink)}
@@ -134,6 +148,16 @@ h1 em{font-style:normal;color:var(--cinnabar)}
 .score-row.top .nm{color:var(--ink);font-weight:600}
 .score-row.top .bar i{background:var(--accent)}
 .score-row .ct{font-size:12px;color:var(--ink-3);text-align:right;font-variant-numeric:tabular-nums}
+
+/* 生平手札 */
+.life-card{position:relative;z-index:1;margin-top:16px;background:linear-gradient(180deg,#fdfaf3,#f6efe1);border:1px solid var(--line);border-radius:5px;padding:20px clamp(16px,4vw,24px)}
+.life-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:11px}
+.life-head h3{font-family:var(--serif);font-size:13px;font-weight:600;letter-spacing:.26em;margin:0;color:var(--ink)}
+.life-head span{font-size:11px;letter-spacing:.1em;color:var(--ink-3)}
+.life-card p{margin:0;font-size:14px;line-height:1.95;color:var(--ink-2);text-align:justify}
+.life-src{margin-top:9px;font-size:10.5px;letter-spacing:.06em;color:var(--ink-3);opacity:.85}
+.meme{margin-top:14px;padding:12px 14px;background:rgba(183,144,80,.1);border-left:2px solid var(--gold);border-radius:0 3px 3px 0}
+.meme span{display:block;font-size:13.5px;line-height:1.75;color:var(--ink-2)}
 
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;position:relative;z-index:1}
 .actions .btn-primary{flex:1 1 200px;min-width:0}
@@ -176,6 +200,8 @@ h1 em{font-style:normal;color:var(--cinnabar)}
   .stat b{font-size:22px}
   .actions .btn-ghost{flex:1 1 45%}
   .score-row{grid-template-columns:52px 1fr 24px;gap:9px}
+  .gain-loss{grid-template-columns:1fr;gap:10px}
+  .mirror .lab{font-size:10.5px;padding:2px 6px 3px}
   .seal{width:50px;height:50px;font-size:22px}
 }
 @media (prefers-reduced-motion:reduce){*{animation-duration:.001s!important;transition-duration:.001s!important}}
@@ -213,7 +239,7 @@ h1 em{font-style:normal;color:var(--cinnabar)}
           </svg>
         </div>
         <p class="eyebrow">二 十 问 · 十 二 面 镜</p>
-        <h1>测测你的灵魂<br>原型是哪位<em>古人</em></h1>
+        <h1>测你的灵魂<br>原型是哪位<em>古人</em></h1>
         <div class="rule"></div>
         <p class="lede">二十道生活小事，凭第一直觉选。<br>帝王、文臣、武将、隐士、侠客、才女，<br>看你和谁同频。</p>
         <p class="figures"><span>秦始皇</span><span>武则天</span><span>诸葛亮</span><span>张良</span><span>霍去病</span><span>岳飞</span><span>陶渊明</span><span>王维</span><span>李白</span><span>荆轲</span><span>李清照</span><span>上官婉儿</span></p>
@@ -262,9 +288,8 @@ h1 em{font-style:normal;color:var(--cinnabar)}
             </div>
             <div class="seal" id="rSeal"></div>
           </div>
-          <div class="rc-rarity" id="rRarity"><i></i><em></em><i></i></div>
-          <p class="rc-bg" id="rBg"><i></i><span></span></p>
           <p class="rc-slogan" id="rSlogan"></p>
+          <div class="rc-rarity" id="rRarity"><i></i><em></em><i></i></div>
           <div class="rc-block">
             <h3>此 身 来 路</h3>
             <p id="rIntro"></p>
@@ -272,6 +297,40 @@ h1 em{font-style:normal;color:var(--cinnabar)}
           <div class="rc-block">
             <h3>为 何 与 你 相 逢</h3>
             <p id="rWhy"></p>
+          </div>
+          <div class="rc-block">
+            <h3>一 身 两 色</h3>
+            <p id="rDouble"></p>
+          </div>
+          <div class="rc-block">
+            <h3>外 面 与 里 面</h3>
+            <div class="mirror">
+              <div class="row">
+                <span class="lab">别人看见的</span>
+                <p id="rOuter"></p>
+              </div>
+              <div class="row inner">
+                <span class="lab">你自己知道</span>
+                <p id="rInner"></p>
+              </div>
+            </div>
+          </div>
+          <div class="rc-block">
+            <h3>所 得 与 所 付</h3>
+            <div class="gain-loss">
+              <div class="col">
+                <h4>它 给 你 的</h4>
+                <ul id="rGain"></ul>
+              </div>
+              <div class="col cost">
+                <h4>它 要 你 付 的</h4>
+                <ul id="rCost"></ul>
+              </div>
+            </div>
+          </div>
+          <div class="rc-block">
+            <h3>临 行 一 言</h3>
+            <p id="rTip"></p>
           </div>
           <div class="rc-block">
             <h3>藏 在 骨 血 里 的 微 光</h3>
@@ -282,6 +341,19 @@ h1 em{font-style:normal;color:var(--cinnabar)}
         <div class="score">
           <h3>灵 魂 成 分</h3>
           <div id="scoreRows"></div>
+          <p class="score-note">六条主轴，是六种看世界的方式：<b>权柄</b>先讲秩序与承担，<b>谋略</b>先看布局与远见，<b>锋锐</b>落在决断与行动，<b>隐逸</b>守着自足与边界，<b>侠气</b>出于情义与担当，<b>情致</b>偏于感受与细腻。分数越高的那一项，越接近你下意识的第一反应。</p>
+        </div>
+
+        <div class="life-card">
+          <div class="life-head">
+            <h3>生 平 手 札</h3>
+            <span id="rLifeMeta"></span>
+          </div>
+          <p id="rLife"></p>
+          <p class="life-src" id="rLifeSrc"></p>
+          <div class="meme">
+            <span id="rMeme"></span>
+          </div>
         </div>
 
         <div class="actions">
@@ -290,7 +362,7 @@ h1 em{font-style:normal;color:var(--cinnabar)}
           <button class="btn btn-ghost" id="copyBtn" type="button">复制结果</button>
           <button class="btn btn-ghost" id="othersBtn" type="button">看全部 12 位</button>
         </div>
-        <p class="disclaimer">长按本页可截图保存，分享给朋友。<br>历史人物描述为文学化趣味解读，不代表正史定论。</p>
+        <p class="disclaimer">长按本页可截图保存，分享给朋友。<br>「此身来路」等解读为文学化趣味演绎；「生平手札」据正史整理，仅供科普参考。</p>
       </div>
     </div>
   </section>
@@ -356,7 +428,7 @@ h1 em{font-style:normal;color:var(--cinnabar)}
       ["直接弹起来，先冲了再说",2],
       ["关掉继续睡，迟到就迟到",3]
     ]},
-    { q:"点的外卖超时半小时还没到", o:[
+    { q:"点的外卖超时半小时还没送到", o:[
       ["立刻打电话催，顺便问清楚赔偿",2],
       ["无所谓，也不是很饿，再等等",3],
       ["跟骑手聊两句，问他是不是爆单了",4],
@@ -389,7 +461,7 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     { q:"养了两个月的绿植突然发黄", o:[
       ["立刻查原因，换土换盆",2],
       ["随它，能活就活",3],
-      ["搬去找楼下花店老板救",4],
+      ["搬去找楼下花店老板救急",4],
       ["有点难过，还给它拍了张照留念",5]
     ]},
     { q:"下大雨，你没带伞", o:[
@@ -472,68 +544,270 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     ]}
   ];
 
+  /* 每位人物三段文案均按「hi / mid / dual」三档分数形态走，同人不同答案，措辞不同 */
   var R = {
     qin:{ name:"秦始皇", alias:"千古一帝", seal:"秦", type:"定序型 · 权柄主轴", accent:"#8a6a34",
       slogan:"六合既一，天下归序",
-      intro:"你受不了混乱。看到烂摊子，第一反应不是抱怨，是重建规则。别人还在讨论，你已经把标准写好了。",
-      why:"你不是爱管人，你是怕事情失控。你把很多人扛在肩上，却很少说一句「我也累」。",
-      eggs:["清单控到有点强迫","计划被打乱会内伤三天","最怕被说「你太强势」"] },
+      core:"以秩序为信仰的开国者。他相信混乱只能被更硬的规则终结，习惯把散乱的收拢、把无序的排齐，也习惯独自承担决定的重量。",
+      why:{
+        hi:"你受不了事情悬而未决。别人还在观望，你已经想把规矩先立起来——不是强势，是你心里那杆秤容不得歪。",
+        mid:"你做事自有一套章法，不急着压过谁，却总在关键处把散着的东西一件件收拢起来。",
+        dual:"你身上有两种力气：一面想把一切安排妥当，一面又懂得给人留余地。这不是矛盾，是你比旁人更懂分寸。"
+      },
+      eggs:{
+        hi:["计划被打乱时表面淡定，心里已经重排了三遍","习惯自己扛决定，很少问别人要不要","被说「太较真」时会沉默很久"],
+        mid:["事情没按流程走，会隐隐不安","嘴上说随便，心里早有排序","别人临时变卦，你记得比谁都久"],
+        dual:["能拍板，也能等，看场合切换","不喜欢被安排，却常替别人安排","看着强硬，其实很怕辜负信任"]
+      } },
     wu:{ name:"武则天", alias:"则天皇帝", seal:"武", type:"韧刃型 · 权柄主轴", accent:"#7c4a6e",
       slogan:"日月当空，何须人许",
-      intro:"你能屈能伸。笑起来很温和，出手却极准。你从不靠嗓门，靠的是耐力。",
-      why:"你太懂「现在还不是时候」。你把委屈存起来，换成以后的筹码。",
-      eggs:["情绪管理大师，也会半夜 emo","记仇但嘴上不说","夸人从不走心"] },
+      core:"把耐力当武器的执政者。她能在人前低到尘埃里，也能在最关键的一刻把局势握回手中。",
+      why:{
+        hi:"你很少把情绪摆上台面，却在小事里一点点攒着劲。忍不是退，是你知道什么时候出手最有分量。",
+        mid:"你懂得把话留一半，把力气使在暗处。旁人以为你随和，其实你早看清了谁值得、谁不必。",
+        dual:"你既能低头，也能抬头。柔软和锋利在你身上并不打架，那是你护住自己的方式。"
+      },
+      eggs:{
+        hi:["受了委屈不吵，只默默记下","越被低估，越要做出结果","情绪可以忍，底线不能让"],
+        mid:["会看人，也会等时机","嘴上不计较，心里有本账","夸人真心，损人也不留情面"],
+        dual:["对外温和，对内极其清醒","人群里能退半步，关键时能上前一步","不爱示弱，但懂得借力"]
+      } },
     zhuge:{ name:"诸葛亮", alias:"卧龙", seal:"亮", type:"托付型 · 谋略主轴", accent:"#3f5c75",
       slogan:"一诺既许，生死以之",
-      intro:"你习惯把每件事想到三步之后。别人慌的时候，你在算。",
-      why:"你总是那个最后兜底的人。其实你也想，有人替你想一次。",
-      eggs:["深夜复盘上瘾","说「没问题」时最心虚","崩溃前毫无征兆"] },
+      core:"把万事想到三步之后的谋臣。别人慌乱时他在算，别人收工时他还在补，是那种把所有托付都当真的人。",
+      why:{
+        hi:"你习惯把别人的事当成自己的事，连最坏的结果都先替人想到。那句「总得有人兜住」，落在你身上就再没挪开过。",
+        mid:"你做事总比旁人多想到一步，不是爱操心，是怕有人在你手里出了岔子。",
+        dual:"你一面想把一切算清，一面又愿意再信人一次。理智和情义在你心里来回拉扯，像他灯下反复推演的那些夜。"
+      },
+      eggs:{
+        hi:["答应的事，比自己的事还上心","别人一句「靠你了」，你会失眠","最难的事总落到你头上，因为你不推"],
+        mid:["开口之前，先在脑子里过一遍所有可能","不喜欢失控，哪怕只有一点点","累到极限也会说「没事」"],
+        dual:["一边想周全，一边怕自己管太多","看得清人心，却仍愿意多信一次","崩溃前毫无征兆，恢复后像没发生过"]
+      } },
     zhang:{ name:"张良", alias:"留侯", seal:"良", type:"进退型 · 谋略主轴", accent:"#4e6b63",
       slogan:"功成不居，拂衣自去",
-      intro:"你看得清局势，也看得清自己。功劳面前，你退得比谁都快。",
-      why:"你不是不争，是知道争到最后，不一定是你要的那个结果。",
-      eggs:["装傻一级选手","功劳簿上自动隐身","其实全都记着"] },
+      core:"看得清局势也看得清自己的谋士。他擅长在局中落子，更擅长在功成之后抽身，不被位置绑住。",
+      why:{
+        hi:"你懂得何时该进，更懂得何时该退。旁人争的那口气，你早就放下了——不是没本事，是你看得更远。",
+        mid:"你在局里游刃有余，却不迷恋位置。能把事做成，也能在功成时抽身，这份清醒很难得。",
+        dual:"你既想被看见，又想随时脱身。这种若即若离，是他骨子里的分寸，也是你的。"
+      },
+      eggs:{
+        hi:["功劳往外推，心思往里收","不喜欢被绑在任何一张椅子上","看着淡，其实全看在眼里"],
+        mid:["擅长装傻，也擅长不表态","该出手时很准，该退时很干脆","不爱争，但不是不会争"],
+        dual:["会衡量得失，也会一时冲动","想低调，又怕真的被忽略","笑着应下，回头再决定做不做"]
+      } },
     huo:{ name:"霍去病", alias:"冠军侯", seal:"霍", type:"疾锋型 · 锋锐主轴", accent:"#b23a2e",
       slogan:"长驱踏雪，封狼居胥",
-      intro:"你的反应比别人快半拍。看准了就直接冲，不太解释。",
-      why:"你怕的不是失败，是「没试过」。等一等这三个字，对你是种浪费。",
-      eggs:["三分钟热度，但每次都真上头","冲动消费冠军","生气只气三分钟"] },
+      core:"不解释、只向前的少年将军。他信速度和决断，认定目标就直取要害，把犹豫当成最大的浪费。",
+      why:{
+        hi:"你受不了拖。看准了就要动，犹豫在你这里几乎不成立——那股不计后果的锐气，正是他敢孤军深入的底气。",
+        mid:"你做事干脆，不太爱解释。对的事往前推，错的事也认得快，这份爽利与他同源。",
+        dual:"你一面想立刻冲出去，一面又怕冲得太快。热烈和克制在你身上交替，像他马蹄下扬起又落定的尘。"
+      },
+      eggs:{
+        hi:["决定下得比谁都快，后悔也来得快","最烦「再讨论一下」","情绪来得猛，去得也快"],
+        mid:["想到就做，做完才想起问","不太会绕弯，有话直说","输赢看得开，就是不想等"],
+        dual:["冲动和谨慎在心里打架","嘴上说随便，真到关头比谁都急","热度只有三分钟，但这三分钟很真"]
+      } },
     yue:{ name:"岳飞", alias:"岳武穆", seal:"岳", type:"守义型 · 锋锐主轴", accent:"#3b4a55",
       slogan:"一腔热血，守此山河",
-      intro:"你认定的事，会做到底。别人劝你灵活，你说那叫底线。",
-      why:"你不怕累，怕的是自己变成当初最讨厌的那种人。",
-      eggs:["责任感严重超标","吃了亏也不吭声","原则问题上不讲情面"] },
+      core:"把底线当命守的将领。他认定的事会做到底，宁可吃亏也不肯改口。",
+      why:{
+        hi:"你心里有一条线，怎么都不能过。哪怕全世界都说「差不多就行」，你也宁可自己吃亏——这份较真，是他背上那四个字的分量。",
+        mid:"你认准的事会做到底，不爱变卦。别人劝你圆滑些，你只是笑笑，该怎么来还怎么来。",
+        dual:"你既想守住原则，又懂得体谅难处。刚与柔在你心里并存，像他握枪的手，也会为士卒落泪。"
+      },
+      eggs:{
+        hi:["吃了亏不说，下次还是照旧","底线问题上，一步都不让","被误解时，只解释一遍"],
+        mid:["答应的事，风雨无阻","不爱邀功，觉得那是本分","看不惯的事，脸上藏不住"],
+        dual:["心里有标准，也肯为人破例","原则很强，但不愿伤人","嘴上硬，事后会反省"]
+      } },
     tao:{ name:"陶渊明", alias:"五柳先生", seal:"陶", type:"自足型 · 隐逸主轴", accent:"#5b6f4e",
       slogan:"归去来兮，且自悠然",
-      intro:"你对「更好」没有执念。能自己种点菜、晒晒太阳，就很快乐。",
-      why:"你早就看穿了很多局，只是懒得拆穿。退这一步，是为了喘口气。",
-      eggs:["社交电量 20%","拒绝话术大师","一个人也能过得很好"] },
+      core:"主动退出赛道的隐士。他不与「更好」较劲，守着一小块自足的日子，把自由看得比体面重。",
+      why:{
+        hi:"你早就退出了那场比较。别人忙着往上走，你却把日子过成自己的样子——这份自足，是他放下官印时的洒脱。",
+        mid:"你不争，也不急。热闹归热闹，你有自己的一方小天地，够了就好。",
+        dual:"你一面想清静，一面又舍不得人间烟火。进退之间，是他「采菊东篱」时的那点犹豫，也是你的。"
+      },
+      eggs:{
+        hi:["人一多就想回家","拒绝的话说得比谁都自然","一个人待着，从来不觉得亏"],
+        mid:["社交很耗电，独处才回血","不主动争，也不轻易妥协","比起热闹，更喜欢安静的好东西"],
+        dual:["想逃，又怕真的被遗忘","嘴上说无所谓，心里仍有期待","能宅很久，也会突然想出门"]
+      } },
     wang:{ name:"王维", alias:"摩诘", seal:"维", type:"禅意型 · 隐逸主轴", accent:"#5d7a6a",
       slogan:"行到水穷，坐看云起",
-      intro:"你在意光线、气味、声音。别人在赶路，你在看风景。",
-      why:"你不是冷淡，是把感受收得很深，只给懂的人看。",
-      eggs:["审美洁癖","相册里全是天空和树","忍住没发的朋友圈最多"] },
+      core:"把感受收进诗画里的人。他对光线、声音、气息格外敏感，不急着赶路，愿意在原地看云。",
+      why:{
+        hi:"你把感受收得很深，不轻易交出去。别人看的是景，你看的是光落在哪、风往哪吹——这份细腻，是他诗里的空山。",
+        mid:"你不急着表达，也不急着赶路。很多事你只是看着，看着看着就有了答案。",
+        dual:"你一面想彻底安静，一面又渴望被懂得。这份矛盾，正是他「行到水穷」时仍抬头看云的心境。"
+      },
+      eggs:{
+        hi:["相册里全是天空、树和光","忍住没发的朋友圈最多","热闹过后，需要很久才回神"],
+        mid:["对环境极敏感，吵闹会让你心累","喜欢淡淡的好，不喜欢太满","说不出的话，都写进了心里"],
+        dual:["想被看见，又怕被看穿","独处很好，偶尔也想有人陪","情绪起伏不大，内里却很汹涌"]
+      } },
     li:{ name:"李白", alias:"诗仙", seal:"白", type:"纵逸型 · 侠气主轴", accent:"#a8792c",
       slogan:"且放白鹿，醉卧青崖",
-      intro:"你活得像一阵风，想去哪就去哪，钱花完了再说。",
-      why:"你怕的从来不是输，是被困住。你需要有人陪你疯，也需要有人接住你。",
-      eggs:["灵感全在深夜","说走就走","钱包和灵魂严重不匹配"] },
+      core:"把自由当饭吃的浪游者。他的才华与任性同样惊人，不肯被任何屋檐困住。",
+      why:{
+        hi:"你不太受得了被框住。规矩、日程、别人的期待都像绳子——你宁可折腾，也不肯把日子过成一潭静水。这份任性，是他「且放白鹿」的潇洒。",
+        mid:"你活得比多数人松弛，想走就走，想醉就醉。不是不负责，是你更信当下那口气。",
+        dual:"你一面想远走高飞，一面又舍不得眼前的暖。飘与留之间，是他酒杯里晃动的月亮，也是你的。"
+      },
+      eggs:{
+        hi:["计划做了一半就想换方向","灵感总在深夜，白天只想躺","钱包和灵魂长期不匹配"],
+        mid:["说走就走，说停就停","不太记仇，也不太记事","朋友很多，能说心里话的很少"],
+        dual:["想自由，又怕真的没人等","热闹时最尽兴，散场时最失落","嘴上潇洒，心里其实很重情"]
+      } },
     jing:{ name:"荆轲", alias:"刺客", seal:"轲", type:"决绝型 · 侠气主轴", accent:"#2f3a44",
       slogan:"易水一别，壮士不还",
-      intro:"你话不多，但认下的事一定算数。",
-      why:"你把承诺看得比命重。别人一句「靠你了」，你就真的扛了。",
-      eggs:["沉默型重情","不太会拒绝","覆水难收型人格"] },
+      core:"沉默而决绝的侠客。他话少，认下的事一定兑现，把一句承诺看得比性命还重。",
+      why:{
+        hi:"你话不多，认下的事却一定做到。别人把承诺当客气，你把它当命——这份决绝，是他易水边那一次不回头的转身。",
+        mid:"你不擅长拒绝，也不太会解释。朋友开口，你往往先应下，再自己去想办法。",
+        dual:"你一面想痛快了断，一面又放不下牵绊。决绝与柔软在你身上纠缠，像他临行前那首歌的余音。"
+      },
+      eggs:{
+        hi:["答应得太快，事后才发愁","不喜欢解释，容易被误会","认死理，一旦认了就不回头"],
+        mid:["不擅长说不，常常硬撑","重情，但不太会表达","沉默的时候，心里正在打仗"],
+        dual:["想干脆，又总心软","看起来冷，其实很在意","一句重话能记很久"]
+      } },
     qingzhao:{ name:"李清照", alias:"易安居士", seal:"照", type:"婉约型 · 情致主轴", accent:"#8a5468",
-      slogan:"帘卷西风，人比黄花",
-      intro:"你能记住别人忽略的细节。一句话里的温度变化，你听得出来。",
-      why:"你不是脆弱，是你把这个世界收得比谁都清楚。",
-      eggs:["人形情绪预报台","记仇方式是把诗写完","三天前的对话还在复盘"] },
+      slogan:"帘卷西风，人比黄花瘦",
+      core:"把细节记得太清楚的词人。她听得出语气里细微的冷暖，也把这份敏锐写成了传世的句子。",
+      why:{
+        hi:"你记得太清楚。别人转身就忘的一句话，你能在心里放一整晚——这份敏感，是她把寻常日子写成千古词句的天赋，也是你的负担。",
+        mid:"你对人对事都格外留心，语气里一点变化，你都能听出来。温柔是你的本能，也是你的软肋。",
+        dual:"你一面想细腻地活着，一面又怕被情绪拖住。清醒与沉溺在你之间来回，像她帘外那场不肯停的风。"
+      },
+      eggs:{
+        hi:["三天前的一句对话，还在心里复盘","情绪来的时候，谁都劝不动","记得所有细节，包括不想记的"],
+        mid:["别人还没察觉，你已经读懂了情绪","表面平静，内里演完一整出戏","难过时不说，只写给自己看"],
+        dual:["想洒脱，却总管不住回想","很会照顾人，却不太会照顾自己","笑的时候，心里可能在下雨"]
+      } },
     shangguan:{ name:"上官婉儿", alias:"巾帼宰相", seal:"婉", type:"机敏型 · 情致主轴", accent:"#8a5a3f",
-      slogan:"一笔风华，秤量天下",
-      intro:"你读空气的功力一流。什么场合说什么话，分寸拿得很准。",
-      why:"你不是圆滑，是知道硬碰硬没用。你用聪明保护自己。",
-      eggs:["场面话十级选手","心里有一套小算盘","从不在人前失态"] }
+      slogan:"一笔风华，称量天下",
+      core:"在权力缝隙里周旋的女官。她读得懂空气，拿得准分寸，用聪明而不是硬碰硬来保全自己。",
+      why:{
+        hi:"你读得懂空气，也拿得准分寸。什么话该在哪一刻说，你几乎不用想——这份机敏，是她在权力缝隙里安然行走的本事。",
+        mid:"你擅长把场面圆得漂亮，不让谁难堪，也不让自己吃亏。这份圆融不是天生，是你早早学会的。",
+        dual:"你一面想周全所有人，一面也想被人真正看见。懂事与委屈在你身上并存，像她笔下那些工整却藏锋的字。"
+      },
+      eggs:{
+        hi:["场面话张口就来，真心话很少出口","从不在人前失态","心里有本账，谁欠过谁一清二楚"],
+        mid:["能哄好所有人，唯独哄不好自己","说话前先看脸色，几乎成了本能","擅长收场，不擅长开场"],
+        dual:["想被夸，又怕被看透","懂事得让人心疼","笑着应下，转身叹气"]
+      } }
   };
+
+  /* 结果文案生成：三段文案都由分数形态决定档位，同一位人物也有三种说法 */
+  var AXIS_NAME = ["权柄","谋略","锋锐","隐逸","侠气","情致"];
+
+  /* 分析模块：按主轴取文案，衔接句按分数形态变化 */
+  var AXIS_MAIN = [
+    "你的底色是秩序——先把规矩立住，再谈别的。",
+    "你的底色是布局——先看清全局，再决定落子。",
+    "你的底色是决断——先动起来，边做边修正。",
+    "你的底色是自足——先守住自己的一方天地。",
+    "你的底色是情义——先看人，再谈事情。",
+    "你的底色是感受——先体会，再开口。"
+  ];
+  var AXIS_SECOND = [
+    "总在关键处想接管局面。",
+    "总比旁人多想半步。",
+    "该出手时不太愿意等。",
+    "随时想退回自己的角落。",
+    "见不得别人为难。",
+    "把细节记得格外清楚。"
+  ];
+  var AXIS_OUTER = [
+    "你像那个总能拍板的人：稳、可靠，也有一点不好惹。",
+    "你看起来从容，好像什么都提前想好了。",
+    "你利落、直接，像随时能冲出去的人。",
+    "你安静、淡，好像什么都不太在意。",
+    "你仗义、热络，别人有事第一个想到你。",
+    "你温柔、敏锐，很会照顾场上的气氛。"
+  ];
+  var AXIS_INNER = [
+    "其实每次拍板之前，你都在心里把最坏的结果过了一遍。",
+    "只有你知道，那份从容是反复推演换来的。",
+    "你不是不怕，只是觉得犹豫比失败更难受。",
+    "你在意的很多，只是不愿拿出来给人看。",
+    "你也会累，只是不好意思说。",
+    "很多话你咽了回去，只在心里反复播放。"
+  ];
+  var AXIS_GAIN = [
+    ["关键时刻敢承担，别人愿意跟着你走","把混乱理成秩序，是你天生的本事"],
+    ["看得远，别人还在反应时你已备好方案","擅长在复杂里找到最省力的那条路"],
+    ["行动力强，机会来了你抓得住","不内耗，决定了就往前走"],
+    ["有自己的节奏，不容易被裹挟","独处时最清醒，也最能回血"],
+    ["重情重义，身边人愿意把后背交给你","关键时刻站得出来，这是稀缺的品质"],
+    ["共情力强，你听得懂别人没说出口的话","对美和细节敏感，日子比旁人更有层次"]
+  ];
+  var AXIS_COST = [
+    ["容易累，因为不太放心交给别人","被误解成强势，其实你只是怕出错"],
+    ["想得太多，简单的事也被算成复杂","很难真正放松，脑子总在后台运转"],
+    ["冲得太快，回头要花时间收拾","话太直，容易伤人，也容易被误会"],
+    ["退得太远，机会和人一起被挡在门外","不解释，容易被当成冷淡"],
+    ["答应得太多，自己的事总排在后面","被人情绑住，很难把「不」说出口"],
+    ["情绪消耗大，别人的事也会压在你身上","记得太清楚，也更容易被旧事扎到"]
+  ];
+  var AXIS_TIP = [
+    "偶尔把一件事交出去，你会发现天并不会塌。",
+    "有些事不必算到第三步，先走一步再看。",
+    "出手前多留半拍，那半拍里常藏着更好的路。",
+    "想躲的时候，先告诉在意你的人一声。",
+    "帮人之前，先问问自己还有没有余量。",
+    "把一部分敏感留给自己，不必都用来体谅别人。"
+  ];
+
+  function scoreShape(res){
+    var sorted = res.scores.slice().sort(function(a, b){ return b - a; });
+    var sec = res.top === 0 ? 1 : 0;
+    for (var i = 0; i < 6; i++){
+      if (i !== res.top && res.scores[i] > res.scores[sec]) sec = i;
+    }
+    return { top:sorted[0], second:sorted[1], gap:sorted[0] - sorted[1], secAxis:sec };
+  }
+
+  /* 三档：hi 高度一致 / mid 主次清晰 / dual 两种气质并行 */
+  function scoreBand(res){
+    var sh = scoreShape(res);
+    if (sh.gap >= 3 && sh.top >= 8) return "hi";
+    if (sh.gap <= 1) return "dual";
+    return "mid";
+  }
+
+  function buildWhy(res, d){
+    var band = scoreBand(res);
+    return d.why[band] || d.why.mid;
+  }
+
+  function buildEggs(res, d){
+    var band = scoreBand(res);
+    var list = (d.eggs[band] || d.eggs.mid).slice(0, 3);
+    var uniq = [];
+    list.forEach(function(t){ if (t && uniq.indexOf(t) < 0) uniq.push(t); });
+    if (uniq.length < 3){
+      d.eggs.mid.forEach(function(t){ if (uniq.length < 3 && uniq.indexOf(t) < 0) uniq.push(t); });
+    }
+    return uniq;
+  }
+
+  /* 一身两色：主气质 + 第二气质，衔接句随分数形态变化 */
+  function buildDouble(res){
+    var sh = scoreShape(res);
+    var secLine = "你身上还有一部分「" + AXIS_NAME[sh.secAxis] + "」，" + AXIS_SECOND[sh.secAxis];
+    var tail;
+    if (sh.gap >= 4) tail = "它平时很安静，只在很急的时候才露头。";
+    else if (sh.gap <= 1) tail = "这两部分分量相近，所以你常在心里来回权衡。";
+    else tail = "它不抢戏，但一直在场。";
+    return AXIS_MAIN[res.top] + secLine + tail;
+  }
 
   /* 人物历史背景（结果页名字下方一句说明） */
   var BGS = {
@@ -541,14 +815,90 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     wu:"唐代至武周时期的政治家，中国历史上唯一正式称帝的女皇。",
     zhuge:"三国时期蜀汉丞相，以谋略、治军与「鞠躬尽瘁」闻名。",
     zhang:"汉初谋臣，助刘邦定天下，功成后急流勇退，世称留侯。",
-    huo:"西汉名将，十七岁封冠军侯，用兵奇疾，六击匈奴。",
-    yue:"南宋名将，抗金有功，以「精忠报国」四字传世。",
+    huo:"西汉名将，十七岁封冠军侯，用兵神速，六击匈奴。",
+    yue:"南宋名将，抗金有功，背刺「尽忠报国」四字，后世多传作「精忠报国」。",
     tao:"东晋诗人，不为五斗米折腰，归隐田园，爱菊也爱酒。",
     wang:"盛唐诗人、画家，诗中有画，画中有诗，后世称诗佛。",
     li:"盛唐诗人，一生漫游山河，诗风豪放飘逸，世称诗仙。",
     jing:"战国末年侠客，受燕太子丹之托入秦，事败身死，名留《史记》。",
     qingzhao:"两宋之交的女词人，词风清丽婉约，被称千古第一才女。",
     shangguan:"唐代女官、诗人，掌宫中诏命，被誉为「巾帼宰相」。"
+  };
+
+  /* 生平手札：据正史整理，尾部附一句网络热梗 */
+  var LIFE = {
+    qin:{
+      span:"前 259 — 前 210 · 战国末至秦",
+      src:"据《史记·秦始皇本纪》",
+      text:"十三岁即秦王位，由吕不韦辅政；二十二岁亲政，平嫪毐、罢吕不韦。此后十年间先后灭韩、赵、魏、楚、燕、齐，三十九岁完成统一。他自认「德兼三皇，功过五帝」，取「皇」「帝」二字自称始皇帝；废分封、行郡县，书同文、车同轨，统一度量衡与货币，北筑长城、南征百越。晚年五次东巡，屡遣方士入海求仙，前 210 年病逝于沙丘平台，年五十。",
+      meme:"「朕已阅」——群聊里最好用的一次已读不回。"
+    },
+    wu:{
+      span:"624 — 705 · 唐",
+      src:"据《旧唐书·则天皇后本纪》",
+      text:"十四岁入宫为唐太宗才人，太宗崩后出家感业寺，后被高宗接入宫中，永徽六年立为皇后。高宗晚年多病，她代为处理奏章，与高宗并称「二圣」。六十七岁称帝，改国号为周，是中国历史上唯一正统的女皇帝。八十二岁时「神龙政变」逼其退位，同年崩于上阳宫，遗诏去帝号，称「则天大圣皇后」，与高宗合葬乾陵，陵前立无字碑。",
+      meme:"无字碑：最高级的凡尔赛——评价？你们自己写。"
+    },
+    zhuge:{
+      span:"181 — 234 · 三国蜀汉",
+      src:"据《三国志·蜀书·诸葛亮传》",
+      text:"早年随叔父避乱荆州，躬耕南阳，自比管仲、乐毅，时人少有所许，唯徐庶、崔州平信之。建安十二年，刘备三顾茅庐，他献《隆中对》，定下跨有荆益、联孙抗曹之策。此后出使东吴、取荆南、定成都，刘备称帝后拜丞相。白帝城托孤，他受遗命辅后主，南平南中，前后五次北伐，事必躬亲，终因积劳病逝于五丈原军中，年五十四。后世以「鞠躬尽瘁，死而后已」八个字概括其一生。",
+      meme:"「臣本布衣」——简历第一句先低调，后面全是硬活。"
+    },
+    zhang:{
+      span:"? — 前 186 · 秦末汉初",
+      src:"据《史记·留侯世家》",
+      text:"字子房，韩国贵族之后。秦灭韩，他散尽家财求刺客，于博浪沙以铁椎狙击秦始皇，误中副车，遂亡匿下邳。在桥上遇黄石公，三拾其履而不愠，得授《太公兵法》。归刘邦后屡献奇策：鸿门宴上助其脱身，劝其烧绝栈道以骄项羽，垓下合围以破楚军。汉立，封留侯。他自言「愿弃人间事，欲从赤松子游」，晚年学辟谷、少预朝政，得以善终，谥文成。",
+      meme:"公司上市敲钟前，他先把辞职信递了。"
+    },
+    huo:{
+      span:"前 140 — 前 117 · 西汉",
+      src:"据《史记·卫将军骠骑列传》",
+      text:"卫青外甥，善骑射。十七岁随军出征，率八百骑深入大漠，斩获甚众，封冠军侯。十九岁两战河西，打通河西走廊；二十一岁与卫青分道北击匈奴，深入两千余里，登狼居胥山祭天而还。汉武帝为他营造府第，他答「匈奴未灭，无以家为也」。前 117 年病逝，年仅二十四，武帝命将其墓修成祁连山形状，以纪其功。",
+      meme:"十七岁封侯。你的十七岁：在纠结选文还是选理。"
+    },
+    yue:{
+      span:"1103 — 1142 · 南宋",
+      src:"据《宋史·岳飞传》",
+      text:"字鹏举，相州汤阴人。少时家贫力学，能挽三百斤弓、开八石弩。靖康之变后投身行伍，累官至太尉、枢密副使。所部「岳家军」以「冻死不拆屋，饿死不掳掠」著称，金人叹「撼山易，撼岳家军难」。绍兴十年北伐，郾城、颍昌大捷，进抵朱仙镇，被高宗以十二道金牌召回。次年为秦桧构陷，以「莫须有」之罪遇害于大理寺狱，年三十九。孝宗时平反，谥武穆，后改忠武。",
+      meme:"十二道金牌：史上最早的连环夺命 call。"
+    },
+    tao:{
+      span:"365 — 427 · 东晋",
+      src:"据《晋书·隐逸传》",
+      text:"一名潜，字元亮，浔阳柴桑人，世称靖节先生。曾祖陶侃为东晋名将，至他时家道已中落。几度出仕，做过江州祭酒、镇军参军、建威参军，最后一次任彭泽令仅八十余日，因不愿「为五斗米折腰」而事乡里小人，解印去职，作《归去来兮辞》。此后躬耕自足，饮酒赋诗，与邻曲共话桑麻，开创田园诗一派。卒年六十三，友人私谥「靖节」。",
+      meme:"「不为五斗米折腰」＝古代版：这班我不上了，回去种地。"
+    },
+    wang:{
+      span:"701 — 761 · 盛唐",
+      src:"据《旧唐书·王维传》",
+      text:"字摩诘，太原祁人，少年即有才名，通音律、擅绘画，苏轼评其「诗中有画，画中有诗」。二十一岁擢进士第，官至尚书右丞，世称「王右丞」。中年后好佛，于蓝田辋川置别业，半官半隐，与裴迪唱和。安史之乱中被迫受伪职，乱平后本当获罪，因所作《凝碧池》诗表恋君之意，加之其弟王缙请削官为其赎罪，得以宽宥。晚年「弹琴赋诗，啸咏终日」。",
+      meme:"半官半隐，古代最理想的远程办公。"
+    },
+    li:{
+      span:"701 — 762 · 盛唐",
+      src:"据《新唐书·李白传》",
+      text:"字太白，号青莲居士，少年时「五岁诵六甲，十岁观百家」。二十四岁出蜀，漫游天下，遍访名山。天宝元年奉诏入京，供奉翰林，因不肯「摧眉折腰事权贵」，不到两年即被「赐金放还」。安史之乱中入永王李璘幕府，永王兵败，他坐罪流放夜郎，途中遇赦东还。宝应元年病逝于当涂，年六十二。杜甫称其「笔落惊风雨，诗成泣鬼神」。",
+      meme:"大唐第一旅行博主，稿费全靠朋友接济。"
+    },
+    jing:{
+      span:"? — 前 227 · 战国末",
+      src:"据《史记·刺客列传》",
+      text:"卫国人，好读书击剑，游历至燕，与高渐离、田光交好，被燕太子丹尊为上卿。秦军逼近燕境，太子丹遣他入秦行刺，携樊於期首级与督亢地图为信。易水送别，高渐离击筑，他和而歌「风萧萧兮易水寒，壮士一去兮不复还」。入秦献图，图穷而匕首见，环柱追击秦王不中，反被砍伤，倚柱而笑，箕踞而骂，遂被杀。",
+      meme:"图穷匕见：史上最惊险的一次开盲盒。"
+    },
+    qingzhao:{
+      span:"1084 — 约 1155 · 两宋之交",
+      src:"据《宋史·李格非传》及《金石录后序》",
+      text:"号易安居士，济南章丘人，父李格非为「苏门后四学士」之一，家富藏书。十八岁嫁太学生赵明诚，夫妇同好金石，共事搜求校勘，积书数万卷，成《金石录》三十卷。靖康之变后南渡，所藏散失殆尽；建炎三年赵明诚病卒于建康，她辗转漂泊于江浙，晚景凄凉。所作《词论》主张「词别是一家」，其词前期清丽、后期沉郁，后人推为婉约之宗。",
+      meme:"「寻寻觅觅，冷冷清清」——凌晨三点刷手机的精神状态。"
+    },
+    shangguan:{
+      span:"664 — 710 · 唐",
+      src:"据两《唐书》后妃传及出土墓志",
+      text:"陕州陕县人，祖父上官仪因起草废后诏被武则天所杀，她襁褓中随母配入掖庭为婢。十四岁被武则天召见，命题作文，援笔立成，遂掌宫中诏命。中宗时封昭容，专掌制诰，品评天下诗文，一时词臣多集其门，有「称量天下士」之誉。景龙四年，李隆基发动唐隆政变，她持烛迎候，仍被杀，年四十六。开元初，玄宗命编其文集，张说为之作序。",
+      meme:"十四岁入职，管全公司发文，还兼职内容审核。"
+    }
   };
 
   /* 主轴 -> 两个原型，按第二主轴分流 */
@@ -579,12 +929,21 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     rName:document.getElementById("rName"),
     rSeal:document.getElementById("rSeal"),
     rType:document.getElementById("rType"),
-    rBg:document.getElementById("rBg"),
     rRarity:document.getElementById("rRarity"),
     rSlogan:document.getElementById("rSlogan"),
     rIntro:document.getElementById("rIntro"),
     rWhy:document.getElementById("rWhy"),
+    rDouble:document.getElementById("rDouble"),
+    rOuter:document.getElementById("rOuter"),
+    rInner:document.getElementById("rInner"),
+    rGain:document.getElementById("rGain"),
+    rCost:document.getElementById("rCost"),
+    rTip:document.getElementById("rTip"),
     rEggs:document.getElementById("rEggs"),
+    rLifeMeta:document.getElementById("rLifeMeta"),
+    rLife:document.getElementById("rLife"),
+    rLifeSrc:document.getElementById("rLifeSrc"),
+    rMeme:document.getElementById("rMeme"),
     scoreRows:document.getElementById("scoreRows"),
     resultCard:document.getElementById("resultCard"),
     modal:document.getElementById("modal"),
@@ -652,6 +1011,26 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     }, 300);
   }
 
+  /* 由答案串算出的稳定随机量：同一套答案永远得到同一个结果，并列时不再总偏向前面的主轴 */
+  function answerHash(){
+    var s = state.answers.join("|");
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++){
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h >>> 0;
+  }
+
+  function tiePick(mod, salt){
+    if (mod <= 1) return 0;
+    var x = (answerHash() ^ salt) >>> 0;
+    x = Math.imul(x ^ (x >>> 16), 2246822507) >>> 0;
+    x = Math.imul(x ^ (x >>> 13), 3266489909) >>> 0;
+    x = (x ^ (x >>> 16)) >>> 0;
+    return x % mod;
+  }
+
   function compute(){
     var scores = [0,0,0,0,0,0];
     state.answers.forEach(function(k, qi){
@@ -661,11 +1040,19 @@ h1 em{font-style:normal;color:var(--cinnabar)}
       scores[axis] += 1;
     });
 
-    var top = 0;
-    for (var i = 1; i < 6; i++){ if (scores[i] > scores[top]) top = i; }
+    var max = -1, tops = [];
+    for (var i = 0; i < 6; i++){
+      if (scores[i] > max){ max = scores[i]; tops = [i]; }
+      else if (scores[i] === max){ tops.push(i); }
+    }
+    var top = tops[tiePick(tops.length, 977)];
 
     var rule = RULE[top];
-    var key = (scores[rule.cmp[0]] >= scores[rule.cmp[1]]) ? rule.a : rule.b;
+    var a = scores[rule.cmp[0]], b = scores[rule.cmp[1]];
+    var key;
+    if (a > b) key = rule.a;
+    else if (b > a) key = rule.b;
+    else key = tiePick(2, 1531) === 0 ? rule.a : rule.b;
     return { top:top, scores:scores, key:key };
   }
 
@@ -692,11 +1079,22 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     els.rSeal.style.background = d.accent;
     els.rType.textContent = d.type;
     els.rRarity.querySelector("em").textContent = rarityLine(res);
-    els.rBg.querySelector("span").textContent = BGS[res.key] || "";
     els.rSlogan.textContent = "「" + d.slogan + "」";
-    els.rIntro.textContent = d.intro;
-    els.rWhy.textContent = d.why;
-    els.rEggs.innerHTML = d.eggs.map(function(t){ return "<li>" + t + "</li>"; }).join("");
+    els.rIntro.textContent = d.core;
+    els.rWhy.textContent = buildWhy(res, d);
+    els.rDouble.textContent = buildDouble(res);
+    els.rOuter.textContent = AXIS_OUTER[res.top];
+    els.rInner.textContent = AXIS_INNER[res.top];
+    els.rGain.innerHTML = AXIS_GAIN[res.top].map(function(t){ return "<li>" + t + "</li>"; }).join("");
+    els.rCost.innerHTML = AXIS_COST[res.top].map(function(t){ return "<li>" + t + "</li>"; }).join("");
+    els.rTip.textContent = AXIS_TIP[res.top];
+    els.rEggs.innerHTML = buildEggs(res, d).map(function(t){ return "<li>" + t + "</li>"; }).join("");
+
+    var lf = LIFE[res.key];
+    els.rLifeMeta.textContent = lf.span;
+    els.rLife.textContent = lf.text;
+    els.rLifeSrc.textContent = lf.src;
+    els.rMeme.textContent = lf.meme;
 
     var max = Math.max.apply(null, res.scores) || 1;
     els.scoreRows.innerHTML = AXES.map(function(a, i){
@@ -741,10 +1139,12 @@ h1 em{font-style:normal;color:var(--cinnabar)}
       + "「" + d.slogan + "」\n"
       + (BGS[res.key] || "") + "\n"
       + d.type + "\n\n"
-      + "此身来路：" + d.intro + "\n"
-      + "为何与你相逢：" + d.why + "\n"
-      + "藏在骨血里的微光：" + d.eggs.join(" / ") + "\n\n"
-      + "—— 测你的灵魂原型是哪位古人（二十问）";
+      + "此身来路：" + d.core + "\n"
+      + "为何与你相逢：" + buildWhy(res, d) + "\n"
+      + "一身两色：" + buildDouble(res) + "\n"
+      + "临行一言：" + AXIS_TIP[res.top] + "\n"
+      + "藏在骨血里的微光：" + buildEggs(res, d).join(" / ") + "\n\n"
+      + "—— 测测你的灵魂原型是哪位古人（二十问）";
   }
 
   function copyResult(){
@@ -808,24 +1208,24 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     return lines;
   }
 
-  function drawPoster(d, bgText, rarityStr){
+  function drawPoster(d, rarityStr, txt){
     var W = 1080, pad = 86, innerW = W - pad * 2, cx = W / 2;
     var measure = document.createElement("canvas").getContext("2d");
     measure.font = "400 31px " + SANS_F;
     var bodyW = innerW - 110;
-    var introL = wrapLines(measure, d.intro, bodyW);
-    var whyL = wrapLines(measure, d.why, bodyW);
-    var eggL = wrapEggs(measure, d.eggs, bodyW);
+    var introL = wrapLines(measure, txt.core, bodyW);
+    var whyL = wrapLines(measure, txt.why, bodyW);
+    var eggL = wrapEggs(measure, txt.eggs, bodyW);
 
-    var secStart = 738;
+    var secStart = 700;
     var sections = [
       { t:"此 身 来 路", lines:introL },
       { t:"为 何 与 你 相 逢", lines:whyL },
       { t:"藏 在 骨 血 里 的 微 光", lines:eggL }
     ];
     var secH = 0;
-    sections.forEach(function(s){ secH += 42 + s.lines.length * 58 + 46; });
-    var H = Math.max(1440, Math.round(secStart + secH + 200));
+    sections.forEach(function(s){ secH += 42 + s.lines.length * 58 + 70; });
+    var H = Math.max(1440, Math.round(secStart + secH + 210));
 
     var cv = document.createElement("canvas");
     cv.width = W;
@@ -896,44 +1296,39 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     ctx.font = "700 112px " + SERIF_F;
     ctx.fillText(d.name, cx, 408);
 
-    // 背景说明
-    ctx.fillStyle = "rgba(34,38,43,.5)";
-    ctx.font = "400 21px " + SANS_F;
-    ctx.fillText(bgText, cx, 470, innerW - 90);
+    // 口号（名字下方）
+    ctx.fillStyle = "#22262b";
+    ctx.font = "600 36px " + SERIF_F;
+    ctx.fillText("「" + d.slogan + "」", cx, 480);
 
     // 类型
     ctx.fillStyle = d.accent;
     ctx.font = "400 22px " + SANS_F;
-    ctx.fillText(d.type, cx, 530);
+    ctx.fillText(d.type, cx, 536);
 
     // 稀有度钩子
     ctx.fillStyle = "#a5342c";
     ctx.font = "400 24px " + SERIF_F;
     var rw = ctx.measureText(rarityStr).width;
-    ctx.fillText(rarityStr, cx, 582);
+    ctx.fillText(rarityStr, cx, 590);
     ctx.strokeStyle = "rgba(165,52,44,.28)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(cx - rw / 2 - 26, 574);
-    ctx.lineTo(cx - rw / 2 - 78, 574);
-    ctx.moveTo(cx + rw / 2 + 26, 574);
-    ctx.lineTo(cx + rw / 2 + 78, 574);
+    ctx.moveTo(cx - rw / 2 - 26, 582);
+    ctx.lineTo(cx - rw / 2 - 78, 582);
+    ctx.moveTo(cx + rw / 2 + 26, 582);
+    ctx.lineTo(cx + rw / 2 + 78, 582);
     ctx.stroke();
-
-    // 口号
-    ctx.fillStyle = "#22262b";
-    ctx.font = "600 38px " + SERIF_F;
-    ctx.fillText("「" + d.slogan + "」", cx, 642);
 
     // 分隔线
     ctx.strokeStyle = "rgba(34,38,43,.2)";
     ctx.lineWidth = 1;
     ctx.beginPath();
-    ctx.moveTo(cx - 80, 688);
-    ctx.lineTo(cx + 80, 688);
+    ctx.moveTo(cx - 80, 648);
+    ctx.lineTo(cx + 80, 648);
     ctx.stroke();
     ctx.save();
-    ctx.translate(cx, 688);
+    ctx.translate(cx, 648);
     ctx.rotate(Math.PI / 4);
     ctx.fillStyle = "rgba(183,144,80,.7)";
     ctx.fillRect(-4, -4, 8, 8);
@@ -979,7 +1374,7 @@ h1 em{font-style:normal;color:var(--cinnabar)}
     // 页脚
     ctx.fillStyle = "rgba(34,38,43,.55)";
     ctx.font = "500 21px " + SANS_F;
-    ctx.fillText("测你的灵魂原型是哪位古人 · 二十问", cx, footY);
+    ctx.fillText("测测你的灵魂原型是哪位古人 · 二十问", cx, footY);
     ctx.fillStyle = "rgba(34,38,43,.32)";
     ctx.font = "400 16px " + SANS_F;
     ctx.fillText("文学化趣味解读 · 仅供娱乐", cx, H - 64);
@@ -990,12 +1385,12 @@ h1 em{font-style:normal;color:var(--cinnabar)}
   function generatePoster(){
     var res = compute();
     var d = R[res.key];
-    var bgText = BGS[res.key] || "";
     var rarityStr = rarityLine(res);
+    var txt = { core:d.core, why:buildWhy(res, d), eggs:buildEggs(res, d) };
 
     var run = function(){
       try{
-        var cv = drawPoster(d, bgText, rarityStr);
+        var cv = drawPoster(d, rarityStr, txt);
         var url = cv.toDataURL("image/png");
         els.posterImg.src = url;
         els.posterSave.href = url;
